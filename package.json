@@ -1,0 +1,13 @@
+{
+  "name": "sensei",
+  "version": "0.1.0",
+  "description": "Sensei: личный учитель на твоём ИИ-агенте. План-дерево, уроки, повторы, портфолио.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node app/server.mjs",
+    "sensei": "node scripts/sensei.mjs"
+  },
+  "engines": { "node": ">=18" },
+  "license": "SEE LICENSE IN LICENSE.md"
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensei</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="page">
+  <header class="bar">
+    <span class="logo">SENSEI</span>
+    <div class="planInfo">
+      <b id="planTitle">Sensei</b>
+      <span id="planMeta">план ещё не составлен</span>
+    </div>
+    <div class="progress" aria-hidden="true"><div id="progressFill"></div></div>
+    <div class="barActions">
+      <button type="button" class="ghost" data-open="addDialog">+ Модуль</button>
+      <button type="button" class="ghost" data-open="shiftDialog">Сдвинуть сроки</button>
+      <button type="button" class="cta" data-say="итоги недели">Итоги недели</button>
+    </div>
+  </header>
+
+  <section class="brief" id="brief" aria-label="Сегодня"></section>
+
+  <div class="layout">
+    <main class="mapCol">
+      <div class="treeWrap" id="treeWrap">
+        <svg id="lines" aria-hidden="true"></svg>
+        <div id="tree"></div>
+      </div>
+      <div class="under">
+        <section class="panel" aria-labelledby="radarTitle">
+          <h2 id="radarTitle">Радар навыков</h2>
+          <p class="muted">Последние оценки экзаменов и повторов по веткам</p>
+          <div id="radar"></div>
+        </section>
+        <section class="panel" aria-labelledby="pfTitle">
+          <h2 id="pfTitle">Портфолио</h2>
+          <div id="portfolio"></div>
+        </section>
+      </div>
+    </main>
+
+    <aside class="feedCol" aria-label="Лента Sensei">
+      <div class="feedHead">
+        <h2>Sensei</h2>
+        <span class="live" id="live"><i></i>подключено</span>
+      </div>
+      <div class="feed" id="feed" aria-live="polite"></div>
+      <form class="say" id="sayForm">
+        <label for="sayInput" class="sr">Сообщение Sensei</label>
+        <textarea id="sayInput" rows="2" placeholder="Ответить или спросить Sensei"></textarea>
+        <button type="submit" class="send" aria-label="Отправить">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+      <p class="hint">Карточки сюда присылает твой агент. Ответить можно кнопкой, здесь или в терминале.</p>
+    </aside>
+  </div>
+</div>
+
+<div class="menu" id="menu" role="menu" hidden></div>
+
+<dialog id="addDialog">
+  <form method="dialog" id="addForm">
+    <h2>Новый модуль</h2>
+    <label>Название<input id="addTitle" required maxlength="120" placeholder="Например: Docker для агентов"></label>
+    <label>Ветка<select id="addBranch"></select></label>
+    <p class="muted">Агент потом наполнит модуль: уроки, задания, свежие материалы.</p>
+    <div class="row"><button value="cancel" class="ghost">Отмена</button><button value="ok" class="cta">Добавить</button></div>
+  </form>
+</dialog>
+
+<dialog id="shiftDialog">
+  <form method="dialog" id="shiftForm">
+    <h2>Сдвинуть сроки</h2>
+    <p class="muted">Все незакрытые модули сдвинутся вперёд. Долги не копятся, план просто становится длиннее.</p>
+    <label>На сколько недель<select id="shiftWeeks"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+    <label>Что случилось (по желанию)<input id="shiftWhy" maxlength="200" placeholder="Тяжёлая неделя на работе"></label>
+    <div class="row"><button value="cancel" class="ghost">Отмена</button><button value="ok" class="cta">Сдвинуть</button></div>
+  </form>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>
