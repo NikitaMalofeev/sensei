@@ -10,15 +10,11 @@
   const fresh = () => { resolved = false; window.senseiIntroDone = new Promise((r) => { done = () => { resolved = true; r(); }; }); };
   fresh();
 
-  function markSvg(color) {
-    const sym = document.getElementById('samurai');
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400"><g fill="${color}">${sym.querySelector('g').innerHTML}</g></svg>`;
-  }
   function loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
 
   // Точки внутри силуэта: рисуем svg в маленький холст и берём закрашенные клетки сетки.
   async function samplePoints(step) {
-    const img = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(markSvg('#000')));
+    const img = await loadImg('/samurai.png');
     const c = document.createElement('canvas'); c.width = c.height = 400;
     const x = c.getContext('2d'); x.drawImage(img, 0, 0, 400, 400);
     const d = x.getImageData(0, 0, 400, 400).data, pts = [];
@@ -68,7 +64,7 @@
     // Размер и место силуэта совпадают с .introMark, чтобы буквы легли ровно под svg.
     const box = mark.getBoundingClientRect();
     const S = box.width, ox = box.left, oy = box.top;
-    const step = S > 300 ? 9 : 8;
+    const step = S > 300 ? 8 : 7;
     const pts = await samplePoints(step);
     const glyph = Math.max(9, Math.round(S / 400 * step * 1.9));
     const cache = {};

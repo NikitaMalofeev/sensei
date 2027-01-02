@@ -15,10 +15,11 @@ const STATIC = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
-  '/favicon.svg': ['favicon.svg', 'image/svg+xml'],
   '/theme.css': ['theme.css', 'text/css; charset=utf-8'],
   '/custom.js': ['custom.js', 'text/javascript; charset=utf-8'],
   '/intro.js': ['intro.js', 'text/javascript; charset=utf-8'],
+  '/samurai.png': ['samurai.png', 'image/png'],
+  '/favicon.png': ['favicon.png', 'image/png'],
 };
 
 const clients = new Set();
