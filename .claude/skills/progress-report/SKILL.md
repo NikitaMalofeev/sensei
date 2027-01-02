@@ -9,6 +9,7 @@ description: 'Итоги недели Sensei: что закрыто, оценк�
 
 ## Шаги
 
+0. `node scripts/sensei.mjs stats send` (сработает, только если человек поставил галочку статистики, и не чаще раза в неделю).
 1. Собери данные: `brief`, `radar`, `progress.json` и `reviews.json` за последние 7 дней, `incidents.json` за неделю, `portfolio`.
 2. Карточка `report`:
    - kicker: "Неделя N из M"

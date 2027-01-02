@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 <div class="page">
@@ -18,17 +19,39 @@
       <span id="planMeta">план ещё не составлен</span>
     </div>
     <div class="progress" aria-hidden="true"><div id="progressFill"></div></div>
+    <div class="views" role="group" aria-label="Вид">
+      <button type="button" data-view="chat" aria-pressed="false">Урок</button>
+      <button type="button" data-view="split" aria-pressed="true">Урок и карта</button>
+      <button type="button" data-view="map" aria-pressed="false">Карта</button>
+    </div>
     <div class="barActions">
       <button type="button" class="ghost" data-open="addDialog">+ Модуль</button>
       <button type="button" class="ghost" data-open="shiftDialog">Сдвинуть сроки</button>
       <button type="button" class="cta" data-say="итоги недели">Итоги недели</button>
+      <button type="button" class="gear" data-settings aria-label="Настройки" title="Настройки"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
     </div>
   </header>
 
-  <section class="brief" id="brief" aria-label="Сегодня"></section>
+  <div class="layout" id="layout" data-view="split">
+    <main class="chatCol" aria-label="Урок с Sensei">
+      <div class="feedHead">
+        <h2>Sensei</h2>
+        <span class="live" id="live"><i></i>подключено</span>
+      </div>
+      <div class="feed" id="feed" aria-live="polite"><div id="cards"></div><div id="thinking"></div></div>
+      <form class="say" id="sayForm">
+        <label for="sayInput" class="sr">Сообщение Sensei</label>
+        <textarea id="sayInput" rows="2" placeholder="Ответить или спросить Sensei"></textarea>
+        <button type="submit" class="send" aria-label="Отправить">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+      <p class="hint">Карточки сюда присылает твой агент. Ответить можно кнопкой, здесь или в терминале.</p>
+    </main>
 
-  <div class="layout">
-    <main class="mapCol">
+    <section class="mapCol" aria-label="Карта плана">
+      <section class="brief" id="brief" aria-label="Сегодня"></section>
+      <div class="treeHead"><h2>Карта плана</h2><button type="button" class="mapFull" id="mapFull" aria-pressed="false">Развернуть</button></div>
       <div class="treeWrap" id="treeWrap">
         <svg id="lines" aria-hidden="true"></svg>
         <div id="tree"></div>
@@ -44,48 +67,97 @@
           <div id="portfolio"></div>
         </section>
       </div>
-    </main>
-
-    <aside class="feedCol" aria-label="Лента Sensei">
-      <div class="feedHead">
-        <h2>Sensei</h2>
-        <span class="live" id="live"><i></i>подключено</span>
-      </div>
-      <div class="feed" id="feed" aria-live="polite"></div>
-      <form class="say" id="sayForm">
-        <label for="sayInput" class="sr">Сообщение Sensei</label>
-        <textarea id="sayInput" rows="2" placeholder="Ответить или спросить Sensei"></textarea>
-        <button type="submit" class="send" aria-label="Отправить">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </form>
-      <p class="hint">Карточки сюда присылает твой агент. Ответить можно кнопкой, здесь или в терминале.</p>
-    </aside>
+    </section>
   </div>
 </div>
+
+<button type="button" class="chatFab" id="chatFab" data-view="split" hidden>Sensei<span class="dot" id="fabDot" hidden></span></button>
 
 <div class="menu" id="menu" role="menu" hidden></div>
 
 <dialog id="addDialog">
-  <form method="dialog" id="addForm">
+  <form method="dialog" id="addForm" novalidate>
     <h2>Новый модуль</h2>
-    <label>Название<input id="addTitle" required maxlength="120" placeholder="Например: Docker для агентов"></label>
-    <label>Ветка<select id="addBranch"></select></label>
+    <label>Название<input id="addTitle" maxlength="120" placeholder="Например: Docker для агентов" aria-describedby="addErr"></label>
+    <p class="fieldErr" id="addErr" role="alert" hidden>Напиши, чему хочешь научиться в этом модуле</p>
+    <div class="field"><span class="flabel" id="addBranchLabel">Ветка</span><div class="chips" id="addBranchChips" role="radiogroup" aria-labelledby="addBranchLabel"></div><input type="hidden" id="addBranch"></div>
     <p class="muted">Агент потом наполнит модуль: уроки, задания, свежие материалы.</p>
-    <div class="row"><button value="cancel" class="ghost">Отмена</button><button value="ok" class="cta">Добавить</button></div>
+    <div class="row"><button type="button" class="ghost" data-close="addDialog">Отмена</button><button value="ok" class="cta">Добавить</button></div>
   </form>
 </dialog>
 
 <dialog id="shiftDialog">
-  <form method="dialog" id="shiftForm">
+  <form method="dialog" id="shiftForm" novalidate>
     <h2>Сдвинуть сроки</h2>
     <p class="muted">Все незакрытые модули сдвинутся вперёд. Долги не копятся, план просто становится длиннее.</p>
-    <label>На сколько недель<select id="shiftWeeks"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+    <div class="field"><span class="flabel" id="shiftLabel">На сколько недель</span><div class="chips" id="shiftChips" role="radiogroup" aria-labelledby="shiftLabel">
+      <button type="button" class="chip" role="radio" aria-checked="true" data-chip="shiftWeeks" data-val="1">1 неделя</button>
+      <button type="button" class="chip" role="radio" aria-checked="false" data-chip="shiftWeeks" data-val="2">2 недели</button>
+      <button type="button" class="chip" role="radio" aria-checked="false" data-chip="shiftWeeks" data-val="3">3 недели</button>
+      <button type="button" class="chip" role="radio" aria-checked="false" data-chip="shiftWeeks" data-val="4">4 недели</button>
+    </div><input type="hidden" id="shiftWeeks" value="1"></div>
     <label>Что случилось (по желанию)<input id="shiftWhy" maxlength="200" placeholder="Тяжёлая неделя на работе"></label>
-    <div class="row"><button value="cancel" class="ghost">Отмена</button><button value="ok" class="cta">Сдвинуть</button></div>
+    <div class="row"><button type="button" class="ghost" data-close="shiftDialog">Отмена</button><button value="ok" class="cta">Сдвинуть</button></div>
   </form>
 </dialog>
 
+<aside class="drawer" id="settings" aria-label="Настройки" hidden>
+  <div class="drawerHead"><h2>Настройки</h2><button type="button" class="ghost" data-settings-close aria-label="Закрыть настройки">✕</button></div>
+
+  <section class="sBlock pro">
+    <span class="kicker">Sensei Pro</span>
+    <h3>Больше, чем репетитор</h3>
+    <ul>
+      <li>Мок-собеседования по вопросам с реальных собеседований</li>
+      <li>Напоминания о повторах в Telegram</li>
+      <li>Озвучка уроков на разных языках и видео к темам</li>
+      <li>Новые скиллы и апгрейды учителя по подписке</li>
+    </ul>
+    <a class="cta" href="https://t.me/poleznostiit" target="_blank" rel="noopener">Узнать о запуске первым</a>
+  </section>
+
+  <section class="sBlock">
+    <h3>Знакомство и статистика</h3>
+    <button type="button" class="ghost" data-tour>Пройти знакомство заново</button>
+    <label class="toggle"><input type="checkbox" data-share><span>Отправлять автору анонимную статистику раз в неделю</span></label>
+    <p class="muted">Какой план, какие модули пройдены и с какими оценками. Без имени, переписки и твоих файлов. Помогает сделать Sensei лучше.</p>
+  </section>
+
+  <section class="sBlock">
+    <h3>Цвета</h3>
+    <div class="swatches" role="radiogroup" aria-label="Цветовая тема">
+      <button type="button" class="sw" role="radio" data-theme-set="matcha" aria-label="Матча"><i style="background:#1d8a3a"></i><i style="background:#e3531e"></i><span>Матча</span></button>
+      <button type="button" class="sw" role="radio" data-theme-set="sakura" aria-label="Сакура"><i style="background:#b8336a"></i><i style="background:#e0773a"></i><span>Сакура</span></button>
+      <button type="button" class="sw" role="radio" data-theme-set="ocean" aria-label="Океан"><i style="background:#1f6fb2"></i><i style="background:#ee8a1f"></i><span>Океан</span></button>
+      <button type="button" class="sw" role="radio" data-theme-set="lavender" aria-label="Лаванда"><i style="background:#6a4fc7"></i><i style="background:#e0537a"></i><span>Лаванда</span></button>
+    </div>
+  </section>
+
+  <section class="sBlock">
+    <h3>Свой дизайн по референсу</h3>
+    <p class="muted">Опиши, как хочешь, или вставь ссылку на картинку или сайт. Агент перекрасит Sensei под тебя, твои уроки и прогресс не тронет.</p>
+    <textarea id="refText" rows="3" placeholder="Например: тёмная тема как в Linear, акцент бирюзовый, карточки без теней"></textarea>
+    <button type="button" class="cta" data-ask-agent="design">Попросить агента переделать</button>
+  </section>
+
+  <section class="sBlock">
+    <h3>Пока Sensei думает</h3>
+    <label class="toggle"><input type="checkbox" data-pref="anim" checked><span>Анимация с бонсаем</span></label>
+    <label class="toggle"><input type="checkbox" data-pref="tips" checked><span>Советы про учёбу</span></label>
+    <label class="toggle"><input type="checkbox" data-pref="leaves" checked><span>Ловить падающие листья</span></label>
+    <label class="toggle"><input type="checkbox" data-pref="recall"><span>Мини-вопросы по пройденному</span></label>
+    <p class="muted">Хочешь свою игру на время ожидания? Опиши её, агент соберёт.</p>
+    <textarea id="gameText" rows="2" placeholder="Например: змейка, где еда это термины из моих уроков"></textarea>
+    <button type="button" class="ghost" data-ask-agent="game">Попросить агента сделать игру</button>
+  </section>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="tourMask" id="tourMask" hidden></div>
+<div class="tourSpot" id="tourSpot" hidden></div>
+<div class="tourPop" id="tourPop" role="dialog" aria-modal="true" aria-labelledby="tourTitle" hidden></div>
+
 <script src="/app.js"></script>
+<script src="/custom.js"></script>
 </body>
 </html>

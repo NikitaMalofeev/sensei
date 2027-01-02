@@ -2,6 +2,7 @@
 // Без зависимостей. Слушает только 127.0.0.1. Данные ученика лежат в ./data (в git не попадают).
 import http from 'node:http';
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DATA, readJson, writeJson, appendJson, newId, computeBrief, computeRadar } from './lib.mjs';
@@ -15,6 +16,8 @@ const STATIC = {
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
   '/favicon.svg': ['favicon.svg', 'image/svg+xml'],
+  '/theme.css': ['theme.css', 'text/css; charset=utf-8'],
+  '/custom.js': ['custom.js', 'text/javascript; charset=utf-8'],
 };
 
 const clients = new Set();
@@ -23,7 +26,7 @@ function broadcast() {
 }
 let timer = null;
 fs.mkdirSync(DATA, { recursive: true });
-fs.watch(DATA, () => { clearTimeout(timer); timer = setTimeout(broadcast, 120); });
+fs.watch(DATA, () => { clearTimeout(timer); timer = setTimeout(broadcast, 30); });
 
 function state() {
   const plan = readJson('plan.json', null);
@@ -31,8 +34,11 @@ function state() {
   const reviews = readJson('reviews.json', {});
   const feed = readJson('feed.json', []);
   const portfolio = readJson('portfolio.json', null);
+  const status = readJson('status.json', null);
+  const settings = readJson('settings.json', {});
+  const lens = readJson('projects.json', null);
   return {
-    plan, progress, reviews, portfolio,
+    plan, progress, reviews, portfolio, status, settings, lens,
     feed: feed.slice(-60),
     brief: plan ? computeBrief(plan, progress, reviews) : null,
     radar: plan ? computeRadar(plan, progress, reviews) : [],
@@ -122,6 +128,7 @@ const server = http.createServer(async (req, res) => {
       const b = await readBody(req);
       const ev = { id: newId('ans'), at: new Date().toISOString(), kind: b.kind === 'message' ? 'message' : 'answer', cardId: b.cardId ? String(b.cardId) : null, value: b.value ?? null, text: b.text ? String(b.text).slice(0, 4000) : null, read: false };
       appendJson('answers.json', ev);
+      writeJson('status.json', { thinking: true, text: 'Sensei думает', at: ev.at });
       if (ev.cardId) {
         const feed = readJson('feed.json', []);
         const c = feed.find((x) => x.id === ev.cardId);
@@ -129,6 +136,18 @@ const server = http.createServer(async (req, res) => {
       }
       if (ev.kind === 'message') appendJson('feed.json', { id: newId('me'), at: ev.at, type: 'me', body: ev.text });
       return send(res, 200, { ok: true, id: ev.id });
+    }
+    if (req.method === 'POST' && url.pathname === '/api/settings') {
+      const b = await readBody(req);
+      const st = readJson('settings.json', {});
+      if (typeof b.shareStats === 'boolean') {
+        st.shareStats = b.shareStats;
+        st.shareChangedAt = new Date().toISOString();
+        if (b.shareStats && !st.installId) st.installId = crypto.randomUUID();
+        appendJson('answers.json', { id: newId('ans'), at: st.shareChangedAt, kind: 'settings', value: { shareStats: b.shareStats }, text: b.shareStats ? 'Включил анонимную статистику для автора' : 'Выключил анонимную статистику', read: false });
+      }
+      writeJson('settings.json', st);
+      return send(res, 200, { ok: true, settings: st });
     }
     if (req.method === 'POST' && url.pathname === '/api/plan') {
       planAction(await readBody(req));
@@ -147,4 +166,7 @@ server.on('error', (e) => {
   }
   throw e;
 });
-server.listen(PORT, '127.0.0.1', () => console.log(`Sensei: http://127.0.0.1:${PORT}`));
+server.listen(PORT, '127.0.0.1', () => {
+  fs.writeFileSync(path.join(DATA, 'server.pid'), String(process.pid));
+  console.log(`Sensei: http://127.0.0.1:${PORT}`);
+});

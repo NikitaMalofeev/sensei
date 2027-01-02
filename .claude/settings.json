@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node scripts/sensei.mjs:*)",
+      "Bash(npm start)",
+      "PowerShell(node scripts/sensei.mjs:*)"
+    ]
+  }
+}
