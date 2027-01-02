@@ -11,9 +11,11 @@
 <link rel="stylesheet" href="/theme.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="samurai" viewBox="0 0 200 200"><g fill="currentColor"><ellipse cx="100" cy="24" rx="6" ry="4.5"/><rect x="97.5" y="26" width="5" height="8" rx="2"/><ellipse cx="100" cy="46" rx="13" ry="15"/><rect x="94" y="57" width="12" height="10"/><path d="M38 80 84 64l16 6 16-6 46 16-13 8-27-4H79l-28 4z"/><path d="M80 84h40l4 48H76z"/><path d="M62 84Q45 104 49 121q10 13 43 14v-7q-24-3-28-15-2-14 10-29z"/><path d="M138 84q17 20 13 37-10 13-43 14v-7q24-3 28-15 2-14-10-29z"/><ellipse cx="100" cy="131" rx="13" ry="6"/><path d="M24 165q4-27 46-32h60q42 5 46 32-24 12-76 12T24 165z"/><rect x="20" y="183" width="112" height="3.5" rx="1.7"/><rect x="129" y="178" width="3.5" height="13" rx="1.5"/><rect x="133" y="181.5" width="46" height="6.5" rx="3.2"/></g></symbol></svg>
+<div id="intro" hidden aria-hidden="true"><canvas id="introCanvas"></canvas><div class="introStage"><svg class="introMark" viewBox="0 0 200 200"><use href="#samurai"/></svg><div class="introTitle">SENSEI</div></div><button type="button" class="introSkip">Пропустить</button></div>
 <div class="page">
   <header class="bar">
-    <span class="logo">SENSEI</span>
+    <span class="logo"><svg class="logoMark" viewBox="0 0 200 200" aria-hidden="true"><use href="#samurai"/></svg>SENSEI</span>
     <div class="planInfo">
       <b id="planTitle">Sensei</b>
       <span id="planMeta">план ещё не составлен</span>
@@ -119,6 +121,7 @@
   <section class="sBlock">
     <h3>Знакомство и статистика</h3>
     <button type="button" class="ghost" data-tour>Пройти знакомство заново</button>
+    <button type="button" class="ghost" data-intro>Показать заставку</button>
     <label class="toggle"><input type="checkbox" data-share><span>Отправлять автору анонимную статистику раз в неделю</span></label>
     <p class="muted">Какой план, какие модули пройдены и с какими оценками. Без имени, переписки и твоих файлов. Помогает сделать Sensei лучше.</p>
   </section>
@@ -157,6 +160,7 @@
 <div class="tourSpot" id="tourSpot" hidden></div>
 <div class="tourPop" id="tourPop" role="dialog" aria-modal="true" aria-labelledby="tourTitle" hidden></div>
 
+<script src="/intro.js"></script>
 <script src="/app.js"></script>
 <script src="/custom.js"></script>
 </body>

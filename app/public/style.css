@@ -18,7 +18,8 @@ button{cursor:pointer}
 .page{max-width:1500px;margin:0 auto;padding:12px 16px 40px}
 
 .bar{position:sticky;top:8px;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border-radius:18px;padding:6px;box-shadow:0 4px 24px rgba(20,60,35,.08)}
-.logo{background:var(--orange);color:#fff;font-weight:800;font-size:20px;padding:8px 16px;border-radius:13px;letter-spacing:.02em}
+.logo{background:var(--orange);color:#fff;font-weight:800;font-size:20px;padding:6px 16px 6px 8px;border-radius:13px;letter-spacing:.02em;display:inline-flex;align-items:center;gap:6px}
+.logoMark{width:34px;height:34px;color:#fff;flex:none}
 .planInfo{display:flex;flex-direction:column;line-height:1.2}
 .planInfo b{font-size:16px}
 .planInfo span{font-size:13px;color:var(--muted)}
@@ -280,3 +281,20 @@ dialog input[aria-invalid="true"]{border-color:#d14b4b;background:#fff7f7}
 .mLinkPath{font-family:ui-monospace,Consolas,monospace;font-size:13px;font-weight:600;color:var(--green-dark)}
 .mLink.weak .mLinkPath{color:var(--orange-ink)}
 .mLinkNote{font-size:13px;color:var(--muted);line-height:1.4}
+
+/* Заставка */
+#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(70% 60% at 50% 40%,var(--deep-a),var(--deep-b));transition:opacity .45s ease}
+#intro[hidden]{display:none}
+#intro.fly{background:transparent;transition:background .5s ease}
+#intro.out{opacity:0;pointer-events:none}
+#introCanvas{position:absolute;inset:0}
+.introStage{position:absolute;left:50%;top:46%;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;gap:18px;will-change:transform;transition:transform .55s cubic-bezier(.65,0,.35,1)}
+.introMark{width:min(46vh,340px);height:min(46vh,340px);color:var(--orange);opacity:0;transform:scale(.98);transition:opacity .45s ease,transform .6s ease}
+.introTitle{color:#fff;font-weight:800;font-size:min(7vh,52px);letter-spacing:.5em;margin-right:-.5em;opacity:0;transform:translateY(14px);transition:opacity .5s ease .12s,transform .6s cubic-bezier(.2,.8,.2,1) .12s,letter-spacing .9s cubic-bezier(.2,.8,.2,1) .12s}
+#intro.show .introMark{opacity:1;transform:none}
+#intro.show .introTitle{opacity:1;transform:none;letter-spacing:.28em;margin-right:-.28em}
+#intro.fly .introTitle{opacity:0;transition:opacity .25s ease}
+#intro.fly .introMark{filter:drop-shadow(0 6px 18px rgba(0,0,0,.18))}
+.introSkip{position:absolute;right:24px;bottom:24px;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:12px;padding:10px 16px;font:500 14px Onest,system-ui,sans-serif;cursor:pointer}
+.introSkip:hover{background:rgba(255,255,255,.24)}
+#intro.fly .introSkip{opacity:0}

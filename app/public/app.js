@@ -318,7 +318,7 @@ function pickChip(btn) {
 async function load() {
   S = await api('/api/state');
   renderHeader(); renderBrief(); renderTree(); renderRadar(); renderPortfolio(); renderFeed(); renderBranchesSelect();
-  if (!tourAuto) { tourAuto = true; if (!localStorage.getItem('sensei.tourDone')) setTimeout(startTour, 400); }
+  if (!tourAuto) { tourAuto = true; if (!localStorage.getItem('sensei.tourDone')) (window.senseiIntroDone || Promise.resolve()).then(() => setTimeout(startTour, 300)); }
 }
 let tourAuto = false;
 
@@ -366,6 +366,7 @@ document.addEventListener('click', async (e) => {
   if (t.dataset.themeSet) return setTheme(t.dataset.themeSet);
   if (t.dataset.askAgent) return askAgent(t.dataset.askAgent);
   if (t.dataset.tour !== undefined) { openSettings(false); return startTour(); }
+  if (t.dataset.intro !== undefined) { openSettings(false); return window.senseiPlayIntro && window.senseiPlayIntro(); }
   if (t.dataset.tourNext !== undefined) return tourGo(tourI + 1);
   if (t.dataset.tourBack !== undefined) return tourGo(tourI - 1);
   if (t.dataset.tourSkip !== undefined) return endTour();

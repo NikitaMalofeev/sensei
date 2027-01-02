@@ -18,6 +18,7 @@ const STATIC = {
   '/favicon.svg': ['favicon.svg', 'image/svg+xml'],
   '/theme.css': ['theme.css', 'text/css; charset=utf-8'],
   '/custom.js': ['custom.js', 'text/javascript; charset=utf-8'],
+  '/intro.js': ['intro.js', 'text/javascript; charset=utf-8'],
 };
 
 const clients = new Set();
